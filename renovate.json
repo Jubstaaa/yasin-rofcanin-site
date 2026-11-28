@@ -1,4 +1,10 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": ["github>Jubstaaa/configs"]
+    "extends": ["github>Jubstaaa/configs"],
+    "schedule": ["at any time"],
+    "lockFileMaintenance": {
+        "enabled": true,
+        "automerge": true,
+        "schedule": ["at any time"]
+    }
 }
