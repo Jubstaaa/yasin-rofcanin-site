@@ -4,25 +4,30 @@ Beta of yasinrofcanin.com, the personal academic site of Professor Yasin Rofcani
 
 The site was originally backed by Payload CMS on MongoDB. The CMS has been removed: all content was exported once into `lib/content.ts`, which is now the source of truth, and the site is built as a static export. Editing the site means editing that file; pages import the arrays from it directly. Images are served from a DigitalOcean Spaces CDN.
 
-## Stack
+## Getting started
+
+```sh
+bun install
+bun run dev      # next dev
+bun run build    # static export to out/
+```
+
+No environment variables are needed to build the site.
+
+## Development
+
+```sh
+bun run lint
+```
+
+### Stack
 
 - Next.js 16 (App Router, `output: "export"`)
 - React 19, TypeScript
 - Tailwind CSS 4 (theme in `app/globals.css`), Framer Motion, Swiper
 - Bun
 
-## Running it
-
-```sh
-bun install
-bun run dev      # next dev
-bun run build    # static export to out/
-bun run lint
-```
-
-No environment variables are needed to build the site.
-
-## Layout
+### Layout
 
 ```
 app/                      routes; root layout holds the header, footer and fonts
@@ -39,4 +44,4 @@ lib/cn.ts                 class-name helper
 
 ## License
 
-MIT
+[MIT](LICENSE)
