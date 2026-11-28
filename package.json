@@ -16,9 +16,14 @@
         "typecheck": "tsc --noEmit",
         "audit": "bun audit --audit-level=high",
         "test": "vitest run --project unit",
-        "test:build": "vitest run --project build"
+        "test:build": "vitest run --project build",
+        "knip": "knip",
+        "depcruise": "depcruise app lib"
     },
     "dependencies": {
+        "@iconify-json/carbon": "^1.2.30",
+        "@iconify-json/mdi": "^1.2.3",
+        "@iconify/utils": "^3.1.7",
         "clsx": "^2.1.1",
         "framer-motion": "^14.14.0",
         "lucide-react": "^1.76.0",
@@ -30,9 +35,6 @@
         "tailwind-merge": "^3.7.0"
     },
     "devDependencies": {
-        "@iconify-json/carbon": "^1.2.30",
-        "@iconify-json/mdi": "^1.2.3",
-        "@iconify/utils": "^3.1.7",
         "@jubstaa/config": "^3.3.0",
         "@tailwindcss/postcss": "^4.3.5",
         "@tailwindcss/typography": "^0.5.20",
@@ -40,9 +42,10 @@
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
         "@typescript/native": "npm:typescript@^7.0.2",
+        "dependency-cruiser": "^18.8.0",
         "eslint": "^10.15.0",
         "eslint-config-next": "^16.4.6",
-        "eslint-plugin-jsx-a11y": "^6.10.2",
+        "knip": "^6.47.0",
         "postcss": "^8.5.33",
         "tailwindcss": "^4.3.5",
         "typescript": "npm:@typescript/typescript6@^6.0.2",
