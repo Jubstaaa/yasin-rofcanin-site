@@ -6,5 +6,11 @@
         "enabled": true,
         "automerge": true,
         "schedule": ["at any time"]
-    }
+    },
+    "packageRules": [
+        {
+            "matchManagers": ["npm", "bun", "cargo", "github-actions"],
+            "minimumReleaseAge": null
+        }
+    ]
 }
