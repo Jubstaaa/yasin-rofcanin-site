@@ -36,3 +36,7 @@ lib/cn.ts                 class-name helper
 ## Deployment
 
 `.github/workflows/deploy.yml` builds the export on every push to `main`, sanity-checks the output, and ships `out/` to the droplet with `Jubstaaa/deploy-actions/static` (atomic switch, rolls back if the site stops answering), where Caddy serves it. The workflow reads the `DO_SSH_KEY`, `DO_HOST`, `DO_USER` and `DO_KNOWN_HOSTS` repository secrets.
+
+## License
+
+MIT
