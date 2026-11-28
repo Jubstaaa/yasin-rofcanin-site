@@ -24,7 +24,7 @@
         "test:build": "vitest run --project build",
         "jscpd": "jscpd",
         "knip": "knip",
-        "depcruise": "depcruise app lib"
+        "depcruise": "depcruise --config .dependency-cruiser.ts app lib"
     },
     "dependencies": {
         "@iconify-json/carbon": "^1.2.30",
@@ -41,7 +41,7 @@
         "tailwind-merge": "^3.7.0"
     },
     "devDependencies": {
-        "@jubstaa/config": "^3.3.0",
+        "@jubstaa/config": "^3.5.0",
         "@tailwindcss/postcss": "^4.3.5",
         "@tailwindcss/typography": "^0.5.20",
         "@types/node": "^26.6.6",
