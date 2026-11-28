@@ -19,7 +19,7 @@ export default function ContentIcon({
     )
 }
 
-export function iconSvg(name: string, className?: string): string {
+function iconSvg(name: string, className?: string): string {
     const [prefix, icon] = name.split(':')
     const collection = COLLECTIONS[prefix as keyof typeof COLLECTIONS]
     const data = icon ? getIconData(collection, icon) : null
