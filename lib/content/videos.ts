@@ -1,4 +1,6 @@
-import { cdnImage, type Image } from './image'
+import type { Image } from './image'
+
+import universityOfBath from './assets/205dfad5-8501-4642-89b0-d2eed4b71845.webp'
 
 export type Video = LinkedVideo | YouTubeVideo
 
@@ -37,12 +39,7 @@ export const videos: Video[] = [
     {
         descriptionHtml:
             '<p>A short talk on how to work from home and manage work-family under Covid-19.</p>',
-        image: cdnImage(
-            '205dfad5-8501-4642-89b0-d2eed4b71845.webp',
-            'University of Bath Logo',
-            1920,
-            894
-        ),
+        image: { alt: 'University of Bath Logo', src: universityOfBath },
         link: 'https://x.com/UniofBath/status/1244618911636742145',
     },
     {

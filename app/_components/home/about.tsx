@@ -5,9 +5,7 @@ import Image from 'next/image'
 import React from 'react'
 
 import AnimatedText from '@/app/_components/animated-text'
-
-const PROFILE_IMAGE_URL =
-    'https://yasinrofcanin.fra1.cdn.digitaloceanspaces.com/beta/c59b99fc-0a56-4ee2-8c59-272057a79f7e.webp'
+import profileImage from '@/lib/content/assets/c59b99fc-0a56-4ee2-8c59-272057a79f7e.webp'
 
 function About({
     scholarStats,
@@ -43,7 +41,7 @@ function About({
                             className="w-full h-full object-cover"
                             height={400}
                             priority
-                            src={PROFILE_IMAGE_URL}
+                            src={profileImage}
                             width={400}
                         />
                     </div>

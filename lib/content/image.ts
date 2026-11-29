@@ -1,15 +1,6 @@
-import { CDN_URL } from '@/lib/site'
+import type { StaticImageData } from 'next/image'
 
 export interface Image {
     alt: string
-    height: number
-    src: string
-    width: number
+    src: StaticImageData
 }
-
-export const cdnImage = (
-    file: string,
-    alt: string,
-    width: number,
-    height: number
-): Image => ({ alt, height, src: `${CDN_URL}/beta/${file}`, width })

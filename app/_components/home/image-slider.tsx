@@ -20,7 +20,7 @@ export default function ImageSlider({ user }: ImageSliderProps) {
                 loop={!reducedMotion}
                 muted
                 playsInline
-                src="https://yasinrofcanin.fra1.cdn.digitaloceanspaces.com/beta/9a4cea9e-aa18-477b-b2a4-0200e7f6ea00.webm"
+                src="/videos/9a4cea9e-aa18-477b-b2a4-0200e7f6ea00.mp4"
             />
             {user && (
                 <motion.div

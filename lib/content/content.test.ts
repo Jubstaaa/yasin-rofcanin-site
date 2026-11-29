@@ -104,11 +104,12 @@ describe('content images', () => {
         profile.image,
     ]
 
-    it('are served from the CDN beta folder', () => {
-        for (const image of images)
-            expect(image.src).toMatch(
-                /^https:\/\/yasinrofcanin\.fra1\.cdn\.digitaloceanspaces\.com\/beta\/[\w-]+\.webp$/
-            )
+    it('are bundled with the site', () => {
+        for (const image of images) expect(image.src).toBeTruthy()
+    })
+
+    it('all carry alt text', () => {
+        for (const image of images) expect(image.alt.trim()).not.toBe('')
     })
 })
 

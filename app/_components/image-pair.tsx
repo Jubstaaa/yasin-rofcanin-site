@@ -4,11 +4,10 @@ import { motion } from 'motion/react'
 import Image from 'next/image'
 import React from 'react'
 
+import type { Image as ContentImage } from '@/lib/content/image'
+
 interface ImagePairProps {
-    images: {
-        alt: string
-        src: string
-    }[]
+    images: ContentImage[]
 }
 
 function ImagePair({ images }: ImagePairProps) {

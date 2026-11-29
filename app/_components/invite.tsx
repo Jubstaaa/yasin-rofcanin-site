@@ -1,14 +1,13 @@
 import React from 'react'
 
+import type { Image } from '@/lib/content/image'
+
 import Button from './button'
 import ImagePair from './image-pair'
 
 interface InviteProps {
     href: string
-    images: {
-        alt: string
-        src: string
-    }[]
+    images: Image[]
 }
 
 function Invite({ href, images }: InviteProps) {

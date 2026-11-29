@@ -38,7 +38,9 @@ jobs:
               run: |
                   test -s out/index.html
                   test "$(find out -type f -name '*.html' | wc -l)" -ge 6
-                  grep -q 'yasinrofcanin.fra1.cdn.digitaloceanspaces.com' out/index.html
+                  test -n "$(find out/_next/static/media -name '*.webp')"
+                  test -s out/videos/9a4cea9e-aa18-477b-b2a4-0200e7f6ea00.mp4
+                  ! grep -rq 'digitaloceanspaces.com' out
 
     check:
         needs: [gate, export]

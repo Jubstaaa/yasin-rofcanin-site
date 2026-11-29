@@ -1,13 +1,12 @@
 import React from 'react'
 
+import type { Image } from '@/lib/content/image'
+
 import Button from '@/app/_components/button'
 import ImagePair from '@/app/_components/image-pair'
 
 interface FutureOfWorkProps {
-    images: {
-        alt: string
-        src: string
-    }[]
+    images: Image[]
 }
 
 function FutureOfWork({ images }: FutureOfWorkProps) {
