@@ -78,71 +78,9 @@ function BlogSection({
                 </div>
             ) : (
                 <div className="space-y-6">
-                    {items.map(blog => {
-                        const external = blog.type === 'external'
-                        const href = external
-                            ? blog.link
-                            : `/opinions/${blog.slug}`
-                        return (
-                            <article
-                                className="bg-white border border-gray-100 rounded-xl p-6 hover:shadow-lg transition-all duration-300 group"
-                                key={blog.name}>
-                                <div className="mb-4 overflow-hidden rounded-lg">
-                                    <Image
-                                        alt={blog.image.alt || blog.name}
-                                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                                        height={200}
-                                        src={blog.image.src}
-                                        width={400}
-                                    />
-                                </div>
-
-                                <div className="space-y-3">
-                                    <h3 className="text-xl font-bold line-clamp-2 group-hover:text-hover transition-colors">
-                                        {blog.name}
-                                    </h3>
-                                    {blog.description && (
-                                        <p className="text-sm text-gray-600 line-clamp-3">
-                                            {blog.description}
-                                        </p>
-                                    )}
-                                    <div className="text-xs text-gray-500 space-y-1">
-                                        <div className="font-medium">
-                                            {blog.authors.join(', ')}
-                                        </div>
-                                        {blog.type === 'external' &&
-                                            blog.publisher && (
-                                                <div>{blog.publisher}</div>
-                                            )}
-                                        {blog.date && (
-                                            <div>
-                                                {new Date(
-                                                    blog.date
-                                                ).toLocaleString('en-US', {
-                                                    month: 'long',
-                                                    year: 'numeric',
-                                                })}
-                                            </div>
-                                        )}
-                                    </div>
-                                    {href && (
-                                        <Link
-                                            className="inline-flex items-center gap-2 text-hover font-semibold hover:underline text-sm mt-3 group/link"
-                                            href={href}
-                                            target={
-                                                external ? '_blank' : undefined
-                                            }>
-                                            READ MORE
-                                            <ArrowRight
-                                                aria-hidden
-                                                className="w-4 h-4 group-hover/link:translate-x-1 transition-transform"
-                                            />
-                                        </Link>
-                                    )}
-                                </div>
-                            </article>
-                        )
-                    })}
+                    {items.map(blog => (
+                        <BlogCard blog={blog} key={blog.name} />
+                    ))}
                 </div>
             )}
         </section>
@@ -150,3 +88,58 @@ function BlogSection({
 }
 
 export default BlogPage
+
+function BlogCard({ blog }: { blog: BlogEntry }) {
+    const external = blog.type === 'external'
+    const href = external ? blog.link : `/opinions/${blog.slug}`
+    return (
+        <article className="bg-white border border-gray-100 rounded-xl p-6 hover:shadow-lg transition-all duration-300 group">
+            <div className="mb-4 overflow-hidden rounded-lg">
+                <Image
+                    alt={blog.image.alt || blog.name}
+                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                    height={200}
+                    src={blog.image.src}
+                    width={400}
+                />
+            </div>
+
+            <div className="space-y-3">
+                <h3 className="text-xl font-bold line-clamp-2 group-hover:text-hover transition-colors">
+                    {blog.name}
+                </h3>
+                {blog.description && (
+                    <p className="text-sm text-gray-600 line-clamp-3">
+                        {blog.description}
+                    </p>
+                )}
+                <div className="text-xs text-gray-500 space-y-1">
+                    <div className="font-medium">{blog.authors.join(', ')}</div>
+                    {blog.type === 'external' && blog.publisher && (
+                        <div>{blog.publisher}</div>
+                    )}
+                    {blog.date && (
+                        <div>
+                            {new Date(blog.date).toLocaleString('en-US', {
+                                month: 'long',
+                                year: 'numeric',
+                            })}
+                        </div>
+                    )}
+                </div>
+                {href && (
+                    <Link
+                        className="inline-flex items-center gap-2 text-hover font-semibold hover:underline text-sm mt-3 group/link"
+                        href={href}
+                        target={external ? '_blank' : undefined}>
+                        READ MORE
+                        <ArrowRight
+                            aria-hidden
+                            className="w-4 h-4 group-hover/link:translate-x-1 transition-transform"
+                        />
+                    </Link>
+                )}
+            </div>
+        </article>
+    )
+}

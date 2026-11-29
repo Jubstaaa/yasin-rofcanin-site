@@ -13,6 +13,7 @@ function Visiting() {
         <div className="p-4 md:p-8 lg:p-12 xl:p-16">
             <AnimatedText
                 className="text-[60px] md:text-[90px] lg:text-[120px] xl:text-[140px] text-[#f1f1f1] font-extrabold text-center"
+                size="lg"
                 text="VISITING POSITIONS"
             />
             <Accordion>

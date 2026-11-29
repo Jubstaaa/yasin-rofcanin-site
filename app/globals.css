@@ -3,6 +3,7 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
+    --color-accent: #1c8c52;
     --color-divider: #e5e5e5;
     --color-primary: #212121;
     --color-secondary: #616161;
@@ -20,12 +21,6 @@
     @media (width >= 1200px) {
         max-width: 1200px;
     }
-}
-
-:root {
-    --swiper-theme-color: #1c8c52;
-    --swiper-pagination-color: #1c8c52;
-    --swiper-pagination-bullet-inactive-opacity: 0.4;
 }
 
 html {

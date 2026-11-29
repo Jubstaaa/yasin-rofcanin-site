@@ -1,19 +1,19 @@
 'use client'
-import { AnimatePresence, motion } from 'framer-motion'
 import { Menu } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import Image from 'next/image'
 import Link from 'next/link'
 import React, { useState } from 'react'
 
 import { cn } from '@/lib/cn'
 
-import { NAV_LINKS } from './nav-links'
+import { NAV_LINKS, type NavLink } from './nav-links'
 
 function Header() {
     const [isOpen, setIsOpen] = useState<boolean>(false)
 
     return (
-        <header className={cn('relative')}>
+        <header className="relative">
             <div
                 className={cn(
                     'flex items-center justify-center h-[70px] md:h-[80px] lg:h-[90px] relative shadow bg-white z-20 transition-all gap-2 px-4 md:px-6 lg:px-8',
@@ -32,19 +32,12 @@ function Header() {
                     <nav
                         aria-label="Main"
                         className="hidden lg:flex items-center justify-center flex-1 gap-3 text-primary font-medium">
-                        {NAV_LINKS.map(menu => (
-                            <Link
+                        {NAV_LINKS.map(link => (
+                            <NavItem
                                 className="p-4 transition-all duration-300 hover:text-hover text-base whitespace-nowrap font-medium"
-                                href={menu.href}
-                                key={menu.href}
-                                rel={
-                                    menu.external
-                                        ? 'noopener noreferrer'
-                                        : undefined
-                                }
-                                target={menu.external ? '_blank' : undefined}>
-                                {menu.name}
-                            </Link>
+                                key={link.href}
+                                link={link}
+                            />
                         ))}
                     </nav>
                 </div>
@@ -71,27 +64,41 @@ function Header() {
                         id="mobile-menu"
                         initial={{ opacity: 0 }}
                         transition={{ duration: 0.3, ease: 'easeInOut' }}>
-                        {NAV_LINKS.map(menu => (
-                            <Link
+                        {NAV_LINKS.map(link => (
+                            <NavItem
                                 className="w-full text-center py-3 text-base md:text-lg font-medium transition-all duration-300 hover:text-[#475569] active:opacity-50"
-                                href={menu.href}
-                                key={menu.href}
-                                onClick={() => {
+                                key={link.href}
+                                link={link}
+                                onNavigate={() => {
                                     setIsOpen(false)
                                 }}
-                                rel={
-                                    menu.external
-                                        ? 'noopener noreferrer'
-                                        : undefined
-                                }
-                                target={menu.external ? '_blank' : undefined}>
-                                {menu.name}
-                            </Link>
+                            />
                         ))}
                     </motion.nav>
                 )}
             </AnimatePresence>
         </header>
+    )
+}
+
+function NavItem({
+    className,
+    link,
+    onNavigate,
+}: {
+    className: string
+    link: NavLink
+    onNavigate?: () => void
+}) {
+    return (
+        <Link
+            className={className}
+            href={link.href}
+            {...(onNavigate && { onClick: onNavigate })}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+            target={link.external ? '_blank' : undefined}>
+            {link.name}
+        </Link>
     )
 }
 

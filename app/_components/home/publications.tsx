@@ -13,6 +13,7 @@ function Publications() {
         <div className="flex flex-col gap-6 md:gap-8 lg:gap-10 items-center pt-20 md:pt-28 lg:pt-40 px-4">
             <AnimatedText
                 className="text-[50px] md:text-[70px] lg:text-[90px] xl:text-[100px] text-[#f1f1f1] font-extrabold text-center -mb-6 md:-mb-8 lg:-mb-10"
+                size="md"
                 text="Selected Publications"
             />
             <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10">
