@@ -4,7 +4,7 @@ import React from 'react'
 
 import AnimatedText from '@/app/_components/animated-text'
 import Button from '@/app/_components/button'
-import { publications } from '@/lib/content'
+import { publications } from '@/lib/content/publications'
 
 function Publications() {
     const latest = publications.slice(0, 3)
@@ -20,10 +20,10 @@ function Publications() {
                     <Link
                         className="flex flex-col gap-4 md:gap-5 bg-[#f7f7f7] p-6 md:p-8 lg:p-10 group relative"
                         href={item.link}
-                        key={item.id}
+                        key={item.link}
                         target="_blank">
                         <h3 className="text-xl md:text-2xl font-medium">
-                            {item.publicationCategory.name}
+                            {item.category}
                         </h3>
                         <p className="text-xs md:text-sm text-secondary">
                             {item.name}

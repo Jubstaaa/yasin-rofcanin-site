@@ -28,15 +28,13 @@
         "depcruise": "depcruise --config .dependency-cruiser.ts app lib"
     },
     "dependencies": {
-        "@iconify-json/carbon": "^1.2.30",
-        "@iconify-json/mdi": "^1.2.3",
-        "@iconify/utils": "^3.1.7",
         "clsx": "^2.1.1",
         "framer-motion": "^14.14.0",
         "lucide-react": "^1.76.0",
         "next": "^16.4.6",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
+        "react-icons": "^5.7.0",
         "react-lite-youtube-embed": "^3.7.0",
         "swiper": "^14.4.0",
         "tailwind-merge": "^3.7.0"

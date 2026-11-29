@@ -2,7 +2,7 @@
 
 Beta of yasinrofcanin.com, the personal academic site of Professor Yasin Rofcanin. Pages: home, about me, keynote talks, publications, opinions (blog posts with detail pages) and contact. The beta sends `noindex` on every page.
 
-The site was originally backed by Payload CMS on MongoDB. The CMS has been removed: all content was exported once into `lib/content.ts`, which is now the source of truth, and the site is built as a static export. Editing the site means editing that file; pages import the arrays from it directly. Images are served from a DigitalOcean Spaces CDN.
+The site was originally backed by Payload CMS on MongoDB. The CMS has been removed: all content was exported once into `lib/content/`, which is now the source of truth, and the site is built as a static export. Editing the site means editing one file per entity there; pages import the entity files directly. Images are served from a DigitalOcean Spaces CDN.
 
 ## Getting started
 
@@ -34,7 +34,9 @@ app/                      routes; root layout holds the header, footer and fonts
   _components/            parts used by more than one route
     home/                 parts used only by the home page
   about-me/_components/   parts used only by /about-me
-lib/content.ts            all site content
+lib/content/              site content, one file per entity (profile, blogs, publications, ...)
+lib/site.ts               site URL, CDN base and the default Open Graph image
+lib/metadata.ts           pageMetadata(): the metadata every route shares
 lib/cn.ts                 class-name helper
 ```
 

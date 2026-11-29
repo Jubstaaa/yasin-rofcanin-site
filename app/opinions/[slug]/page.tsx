@@ -7,8 +7,7 @@ import React from 'react'
 
 import PageHero from '@/app/_components/page-hero'
 import RichText from '@/app/_components/rich-text'
-import { blogs } from '@/lib/content'
-import { OG_IMAGE } from '@/lib/og-image'
+import { findPersonalBlog, personalBlogs } from '@/lib/content/blogs'
 
 export async function generateMetadata({
     params,
@@ -17,9 +16,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { slug } = await params
 
-    const blog = blogs.find(
-        post => post.slug === slug && post.type === 'personal'
-    )
+    const blog = findPersonalBlog(slug)
 
     if (!blog) {
         return {
@@ -38,20 +35,10 @@ export async function generateMetadata({
         },
         authors: blog.authors.map(author => ({ name: author })),
         description,
-        keywords: [
-            blog.name,
-            ...blog.authors,
-            'Yasin Rofcanin',
-            'Blog',
-            'Organisational Behaviour',
-            'Academic Research',
-        ],
         openGraph: {
             authors: blog.authors,
             description,
-            images: blog.media.url
-                ? [{ alt: blog.media.alt || blog.name, url: blog.media.url }]
-                : [OG_IMAGE],
+            images: [{ alt: blog.image.alt || blog.name, url: blog.image.src }],
             publishedTime: blog.date?.toISOString(),
             title: blog.name,
             type: 'article',
@@ -61,17 +48,14 @@ export async function generateMetadata({
         twitter: {
             card: 'summary_large_image',
             description,
-            images: [blog.media.url],
+            images: [blog.image.src],
             title: blog.name,
         },
     }
 }
 
 export function generateStaticParams() {
-    const posts = blogs.filter(blog => blog.type === 'personal')
-    return posts
-        .filter(post => post.slug)
-        .map(post => ({ slug: String(post.slug) }))
+    return personalBlogs.map(post => ({ slug: post.slug }))
 }
 
 async function BlogDetailPage({
@@ -81,9 +65,7 @@ async function BlogDetailPage({
 }) {
     const { slug } = await params
 
-    const blog = blogs.find(
-        post => post.slug === slug && post.type === 'personal'
-    )
+    const blog = findPersonalBlog(slug)
 
     if (!blog) {
         notFound()
@@ -93,7 +75,7 @@ async function BlogDetailPage({
         <>
             <PageHero
                 description={blog.description || ''}
-                imageUrl={blog.media.url}
+                imageUrl={blog.image.src}
                 title={blog.name}
             />
 

@@ -1,5 +1,3 @@
-import type { Metadata } from 'next'
-
 import React from 'react'
 
 import About from '@/app/_components/home/about'
@@ -9,33 +7,19 @@ import ImageSlider from '@/app/_components/home/image-slider'
 import Media from '@/app/_components/home/media'
 import Publications from '@/app/_components/home/publications'
 import Invite from '@/app/_components/invite'
-import { futureOfWorkImages, inviteImages, profile } from '@/lib/content'
-import { OG_IMAGE } from '@/lib/og-image'
+import { futureOfWorkImages, inviteImages } from '@/lib/content/images'
+import { profile } from '@/lib/content/profile'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
-    alternates: {
-        canonical: '/',
-    },
+export const metadata = pageMetadata({
     description:
         "Welcome to Yasin Rofcanin's academic website. Professor of Organisational Behaviour at University of Bath, researching flexible work practices, employee behaviours, and work-family enrichment.",
-    keywords: [
-        'Yasin Rofcanin',
-        'Home',
-        'Organisational Behaviour',
-        'University of Bath',
-        'Academic Research',
-        'Flexible Work',
-        'Work-Family Balance',
-    ],
-    openGraph: {
-        description:
-            "Welcome to Yasin Rofcanin's academic website. Professor of Organisational Behaviour at University of Bath.",
-        images: [OG_IMAGE],
-        title: 'Yasin Rofcanin - Professor of Organisational Behaviour',
-        url: '/',
-    },
+    openGraphDescription:
+        "Welcome to Yasin Rofcanin's academic website. Professor of Organisational Behaviour at University of Bath.",
+    openGraphTitle: 'Yasin Rofcanin - Professor of Organisational Behaviour',
+    path: '/',
     title: 'Home',
-}
+})
 
 function page() {
     const user = profile
@@ -58,19 +42,8 @@ function page() {
             <About scholarStats={scholarStats} />
             <Publications />
             <EditorialRoles />
-            <FutureOfWork
-                images={futureOfWorkImages.map(item => ({
-                    alt: item.media.alt,
-                    src: item.media.url,
-                }))}
-            />
-            <Invite
-                href="/keynote-talks"
-                images={inviteImages.map(item => ({
-                    alt: item.media.alt,
-                    src: item.media.url,
-                }))}
-            />
+            <FutureOfWork images={futureOfWorkImages} />
+            <Invite href="/keynote-talks" images={inviteImages} />
 
             <Media />
         </>
