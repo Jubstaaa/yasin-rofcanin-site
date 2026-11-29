@@ -5,7 +5,7 @@ import { Raleway, Rancho } from 'next/font/google'
 import Footer from '@/app/_components/footer'
 import Header from '@/app/_components/header'
 import ScrollToTopButton from '@/app/_components/scroll-to-top-button'
-import { CDN_URL, OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site'
+import { OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site'
 
 import './globals.css'
 
@@ -28,8 +28,7 @@ const CONTENT_SECURITY_POLICY = [
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com ${ELFSIGHT}`,
     "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' data: ${CDN_URL} https://i.ytimg.com https://media.licdn.com ${ELFSIGHT}`,
-    `media-src 'self' ${CDN_URL}`,
+    `img-src 'self' data: https://i.ytimg.com https://media.licdn.com ${ELFSIGHT}`,
     `font-src 'self' ${ELFSIGHT}`,
     `connect-src 'self' https://cloudflareinsights.com ${ELFSIGHT}`,
     'frame-src https://www.youtube-nocookie.com',

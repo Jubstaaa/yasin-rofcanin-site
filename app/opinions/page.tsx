@@ -57,7 +57,7 @@ function BlogCard({ blog }: { blog: BlogEntry }) {
         <article className="bg-white border border-gray-100 rounded-xl p-6 hover:shadow-lg transition-all duration-300 group">
             <div className="mb-4 overflow-hidden rounded-lg">
                 <Image
-                    alt={blog.image.alt || blog.name}
+                    alt={blog.image.alt}
                     className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                     height={200}
                     src={blog.image.src}

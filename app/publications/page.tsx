@@ -105,7 +105,7 @@ function BookCard({ book }: { book: BookEntry }) {
                 target="_blank">
                 {book.image ? (
                     <Image
-                        alt={book.image.alt || book.name}
+                        alt={book.image.alt}
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                         fill
                         src={book.image.src}
