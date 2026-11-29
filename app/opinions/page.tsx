@@ -1,6 +1,4 @@
-import type { LucideIcon } from 'lucide-react'
-
-import { ArrowRight, FileText, Newspaper } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
@@ -18,14 +16,6 @@ export const metadata = pageMetadata({
     title: 'Blog',
 })
 
-interface BlogSectionProps {
-    blogs: BlogEntry[]
-    emptyIcon: LucideIcon
-    emptyText: string
-    subtitle: string
-    title: string
-}
-
 function BlogPage() {
     return (
         <>
@@ -35,54 +25,27 @@ function BlogPage() {
             />
 
             <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 px-4 md:px-8 max-w-none pt-8 md:pt-12 lg:pt-16">
-                <BlogSection
-                    blogs={blogs.filter(blog => blog.type === 'external')}
-                    emptyIcon={FileText}
-                    emptyText="No media appearances found."
-                    subtitle="Media appearances and interviews"
-                    title="Media Appearances"
-                />
-                <BlogSection
-                    blogs={blogs.filter(blog => blog.type === 'personal')}
-                    emptyIcon={Newspaper}
-                    emptyText="No personal posts found."
-                    subtitle="Personal thoughts and insights"
-                    title="Personal Posts"
-                />
+                <BlogSection />
             </div>
         </>
     )
 }
 
-function BlogSection({
-    blogs: items,
-    emptyIcon: EmptyIcon,
-    emptyText,
-    subtitle,
-    title,
-}: BlogSectionProps) {
+function BlogSection() {
     return (
         <section>
             <div className="mb-8">
-                <h2 className="text-3xl font-bold mb-2">{title}</h2>
-                <p className="text-gray-600">{subtitle}</p>
+                <h2 className="text-3xl font-bold mb-2">Media Appearances</h2>
+                <p className="text-gray-600">
+                    Media appearances and interviews
+                </p>
             </div>
 
-            {items.length === 0 ? (
-                <div className="text-gray-400 italic text-center py-12 bg-gray-50 rounded-lg">
-                    <EmptyIcon
-                        aria-hidden
-                        className="w-12 h-12 mx-auto mb-4 opacity-50"
-                    />
-                    <p>{emptyText}</p>
-                </div>
-            ) : (
-                <div className="space-y-6">
-                    {items.map(blog => (
-                        <BlogCard blog={blog} key={blog.name} />
-                    ))}
-                </div>
-            )}
+            <div className="space-y-6">
+                {blogs.map(blog => (
+                    <BlogCard blog={blog} key={blog.name} />
+                ))}
+            </div>
         </section>
     )
 }
@@ -90,8 +53,6 @@ function BlogSection({
 export default BlogPage
 
 function BlogCard({ blog }: { blog: BlogEntry }) {
-    const external = blog.type === 'external'
-    const href = external ? blog.link : `/opinions/${blog.slug}`
     return (
         <article className="bg-white border border-gray-100 rounded-xl p-6 hover:shadow-lg transition-all duration-300 group">
             <div className="mb-4 overflow-hidden rounded-lg">
@@ -115,9 +76,7 @@ function BlogCard({ blog }: { blog: BlogEntry }) {
                 )}
                 <div className="text-xs text-gray-500 space-y-1">
                     <div className="font-medium">{blog.authors.join(', ')}</div>
-                    {blog.type === 'external' && blog.publisher && (
-                        <div>{blog.publisher}</div>
-                    )}
+                    {blog.publisher && <div>{blog.publisher}</div>}
                     {blog.date && (
                         <div>
                             {new Date(blog.date).toLocaleString('en-US', {
@@ -127,18 +86,16 @@ function BlogCard({ blog }: { blog: BlogEntry }) {
                         </div>
                     )}
                 </div>
-                {href && (
-                    <Link
-                        className="inline-flex items-center gap-2 text-hover font-semibold hover:underline text-sm mt-3 group/link"
-                        href={href}
-                        target={external ? '_blank' : undefined}>
-                        READ MORE
-                        <ArrowRight
-                            aria-hidden
-                            className="w-4 h-4 group-hover/link:translate-x-1 transition-transform"
-                        />
-                    </Link>
-                )}
+                <Link
+                    className="inline-flex items-center gap-2 text-hover font-semibold hover:underline text-sm mt-3 group/link"
+                    href={blog.link}
+                    target="_blank">
+                    READ MORE
+                    <ArrowRight
+                        aria-hidden
+                        className="w-4 h-4 group-hover/link:translate-x-1 transition-transform"
+                    />
+                </Link>
             </div>
         </article>
     )

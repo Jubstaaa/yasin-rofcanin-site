@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { blogs, findPersonalBlog, personalBlogs } from './blogs'
+import { blogs } from './blogs'
 import { books } from './books'
 import { futureOfWorkImages, inviteImages } from './images'
 import { keynoteTalks } from './keynote-talks'
@@ -90,27 +90,16 @@ describe('content images', () => {
     })
 })
 
-describe('personal blog posts', () => {
-    it('all carry a slug and html body', () => {
-        expect(personalBlogs.length).toBeGreaterThan(0)
-        for (const post of personalBlogs) {
-            expect(post.slug).not.toBe('')
-            expect(post.contentHtml).not.toBe('')
+describe('blog posts', () => {
+    it('are listed', () => {
+        expect(blogs.length).toBeGreaterThan(0)
+    })
+
+    it('every entry has a name, a description and a publisher', () => {
+        for (const blog of blogs) {
+            expect(blog.name.trim()).not.toBe('')
+            expect(blog.description.trim()).not.toBe('')
+            expect(blog.publisher.trim()).not.toBe('')
         }
-    })
-
-    it('finds a personal post by slug and nothing else', () => {
-        const [first] = personalBlogs
-        expect(findPersonalBlog(first!.slug)).toBe(first)
-        expect(findPersonalBlog('missing')).toBeUndefined()
-    })
-
-    it('never resolves an external blog entry as a personal post', () => {
-        const external = blogs.filter(blog => blog.type === 'external')
-        expect(external.length).toBeGreaterThan(0)
-        const externalNames = new Set(external.map(blog => blog.name))
-        expect(personalBlogs.some(post => externalNames.has(post.name))).toBe(
-            false
-        )
     })
 })

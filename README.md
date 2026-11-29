@@ -1,6 +1,6 @@
 # Yasin Rofcanin Site
 
-Beta of yasinrofcanin.com, the personal academic site of Professor Yasin Rofcanin. Pages: home, about me, keynote talks, publications, opinions (blog posts with detail pages) and contact. The beta sends `noindex` on every page.
+Beta of yasinrofcanin.com, the personal academic site of Professor Yasin Rofcanin. Pages: home, about me, keynote talks, publications, opinions (media appearances linking to the original articles) and contact. The beta sends `noindex` on every page.
 
 The site was originally backed by Payload CMS on MongoDB. The CMS has been removed: all content was exported once into `lib/content/`, which is now the source of truth, and the site is built as a static export. Editing the site means editing one file per entity there; pages import the entity files directly. Images are served from a DigitalOcean Spaces CDN.
 
