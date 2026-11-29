@@ -5,7 +5,7 @@ import { Raleway, Rancho } from 'next/font/google'
 import Footer from '@/app/_components/footer'
 import Header from '@/app/_components/header'
 import ScrollToTopButton from '@/app/_components/scroll-to-top-button'
-import { OG_IMAGE } from '@/lib/og-image'
+import { CDN_URL, OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site'
 
 import './globals.css'
 
@@ -22,16 +22,14 @@ const rancho = Rancho({
     weight: '400',
 })
 
-const CDN = 'https://yasinrofcanin.fra1.cdn.digitaloceanspaces.com'
-
 const ELFSIGHT = 'https://*.elfsight.com https://*.elfsightcdn.com'
 
 const CONTENT_SECURITY_POLICY = [
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com ${ELFSIGHT}`,
     "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' data: ${CDN} https://i.ytimg.com https://media.licdn.com ${ELFSIGHT}`,
-    `media-src 'self' ${CDN}`,
+    `img-src 'self' data: ${CDN_URL} https://i.ytimg.com https://media.licdn.com ${ELFSIGHT}`,
+    `media-src 'self' ${CDN_URL}`,
     `font-src 'self' ${ELFSIGHT}`,
     `connect-src 'self' https://cloudflareinsights.com ${ELFSIGHT}`,
     'frame-src https://www.youtube-nocookie.com',
@@ -54,25 +52,14 @@ export const metadata: Metadata = {
         email: false,
         telephone: false,
     },
-    keywords: [
-        'Yasin Rofcanin',
-        'Organisational Behaviour',
-        'University of Bath',
-        'Flexible Work Practices',
-        'Work-Family Enrichment',
-        'Employee Behaviour',
-        'Research',
-        'Academic',
-        'Professor',
-    ],
-    metadataBase: new URL('https://beta.yasinrofcanin.com'),
+    metadataBase: new URL(SITE_URL),
 
     openGraph: {
         description:
             'Professor of Organisational Behaviour at University of Bath. Research on flexible work practices, proactive employee behaviours, and work-family enrichment.',
         images: [OG_IMAGE],
         locale: 'en_US',
-        siteName: 'Yasin Rofcanin',
+        siteName: SITE_NAME,
         title: 'Yasin Rofcanin - Professor of Organisational Behaviour',
         type: 'website',
         url: '/',

@@ -1,40 +1,22 @@
-import type { Metadata } from 'next'
-
 import { Mail } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
 
 import AnimatedText from '@/app/_components/animated-text'
-import ContentIcon from '@/app/_components/content-icon'
 import PageHero from '@/app/_components/page-hero'
-import { profile, socials } from '@/lib/content'
-import { OG_IMAGE } from '@/lib/og-image'
+import { profile } from '@/lib/content/profile'
+import { socials } from '@/lib/content/socials'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
-    alternates: {
-        canonical: '/contact',
-    },
+export const metadata = pageMetadata({
     description:
         'Get in touch with Yasin Rofcanin, Professor of Organisational Behaviour at University of Bath. Contact for research collaborations, speaking engagements, or academic inquiries.',
-    keywords: [
-        'Contact Yasin Rofcanin',
-        'University of Bath Contact',
-        'Academic Contact',
-        'Research Collaboration',
-        'Speaking Engagements',
-        'Organisational Behaviour Professor',
-        'Academic Inquiries',
-    ],
-    openGraph: {
-        description:
-            'Get in touch with Yasin Rofcanin for research collaborations, speaking engagements, or academic inquiries.',
-        images: [OG_IMAGE],
-        title: 'Contact - Yasin Rofcanin',
-        url: '/contact',
-    },
+    openGraphDescription:
+        'Get in touch with Yasin Rofcanin for research collaborations, speaking engagements, or academic inquiries.',
+    path: '/contact',
     title: 'Contact',
-}
+})
 
 function page() {
     const user = profile
@@ -90,17 +72,20 @@ function page() {
                                     </Link>
                                 </div>
                                 <div className="flex gap-3 md:gap-4 mt-2 md:mt-3">
-                                    {socials.map(social => (
-                                        <Link
-                                            href={social.link}
-                                            key={social.id}
-                                            target="_blank">
-                                            <ContentIcon
-                                                className="w-6 h-6 md:w-7 md:h-7 lg:w-8 lg:h-8"
-                                                name={social.icon}
-                                            />
-                                        </Link>
-                                    ))}
+                                    {socials.map(
+                                        ({ icon: Icon, link, name }) => (
+                                            <Link
+                                                aria-label={name}
+                                                href={link}
+                                                key={name}
+                                                target="_blank">
+                                                <Icon
+                                                    aria-hidden
+                                                    className="w-6 h-6 md:w-7 md:h-7 lg:w-8 lg:h-8"
+                                                />
+                                            </Link>
+                                        )
+                                    )}
                                 </div>
                             </div>
                         </div>

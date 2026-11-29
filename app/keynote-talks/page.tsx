@@ -5,7 +5,8 @@ import React from 'react'
 
 import Invite from '@/app/_components/invite'
 import PageHero from '@/app/_components/page-hero'
-import { inviteImages, keynoteTalks } from '@/lib/content'
+import { inviteImages } from '@/lib/content/images'
+import { keynoteTalks } from '@/lib/content/keynote-talks'
 
 export default function KeynoteTalksPage() {
     const talks = keynoteTalks
@@ -27,7 +28,7 @@ export default function KeynoteTalksPage() {
                         talks.map(talk => (
                             <div
                                 className="bg-white rounded-xl p-5 md:p-6 lg:p-8 flex flex-col gap-3 md:gap-4 shadow-sm"
-                                key={talk.id}>
+                                key={talk.name}>
                                 <div className="flex flex-col gap-3 md:gap-2">
                                     <div>
                                         <h2 className="text-xl md:text-2xl font-bold">
@@ -73,13 +74,7 @@ export default function KeynoteTalksPage() {
                         data-elfsight-app-lazy></div>
                 </div>
             </div>
-            <Invite
-                href="/contact"
-                images={inviteImages.map(item => ({
-                    alt: item.media.alt,
-                    src: item.media.url,
-                }))}
-            />
+            <Invite href="/contact" images={inviteImages} />
 
             <Script
                 src="https://static.elfsight.com/platform/platform.js"

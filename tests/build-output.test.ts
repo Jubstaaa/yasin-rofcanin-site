@@ -22,12 +22,12 @@ function resolves(pathname: string): boolean {
 
 describe('static export', () => {
     const pages = htmlFiles(OUT).filter(
-        file => !/(404|_not-found)\.html$/.test(file)
+        file => !/(?:404|_not-found)\.html$/.test(file)
     )
 
     it.each(pages)('%s links only to pages that exist', file => {
         const html = readFileSync(file, 'utf8')
-        const hrefs = [...html.matchAll(/href="(\/[^"#?]*)/g)].map(m => m[1]!)
+        const hrefs = html.match(/(?<=href=")\/[^"#?]*/g) ?? []
         const broken = hrefs.filter(
             href => !href.startsWith('/_next/') && !resolves(href)
         )

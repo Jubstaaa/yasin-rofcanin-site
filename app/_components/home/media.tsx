@@ -3,7 +3,7 @@ import Link from 'next/link'
 import React from 'react'
 
 import RichText from '@/app/_components/rich-text'
-import { videos } from '@/lib/content'
+import { videos } from '@/lib/content/videos'
 
 import MediaSlider from './media-slider'
 import YouTubeFacade from './youtube-facade'
@@ -20,8 +20,10 @@ function Media() {
                     videos={videos.map(item => (
                         <div
                             className="flex flex-col gap-3 md:gap-4 lg:gap-5"
-                            key={item.id}>
-                            {item.youtubeId && (
+                            key={
+                                'youtubeId' in item ? item.youtubeId : item.link
+                            }>
+                            {'youtubeId' in item && (
                                 <div className="overflow-hidden rounded-lg">
                                     <YouTubeFacade
                                         cookie={false}
@@ -34,17 +36,17 @@ function Media() {
                                     />
                                 </div>
                             )}
-                            {item.link && (
+                            {'link' in item && (
                                 <Link
                                     className="w-full"
                                     href={item.link}
                                     rel="noopener noreferrer"
                                     target="_blank">
                                     <Image
-                                        alt={item.media.alt}
+                                        alt={item.image.alt}
                                         className="aspect-video object-cover w-full rounded-lg"
                                         height={600}
-                                        src={item.media.url}
+                                        src={item.image.src}
                                         width={600}
                                     />
                                 </Link>

@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-import { OG_IMAGE } from '@/lib/og-image'
+import { OG_IMAGE } from '@/lib/site'
 
 export const dynamic = 'force-static'
 

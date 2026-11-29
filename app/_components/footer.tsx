@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import React from 'react'
 
-import ContentIcon from '@/app/_components/content-icon'
-import { profile, socials } from '@/lib/content'
+import { profile } from '@/lib/content/profile'
+import { socials } from '@/lib/content/socials'
 
 import { NAV_LINKS } from './nav-links'
 
@@ -35,17 +35,17 @@ function Footer() {
                         ))}
                     </nav>
                     <div className="flex flex-row flex-wrap items-center justify-center gap-4 md:gap-5 lg:gap-6 mt-2 md:mt-3 lg:mt-4">
-                        {socials.map(s => (
+                        {socials.map(({ icon: Icon, link, name }) => (
                             <Link
-                                aria-label={s.name}
+                                aria-label={name}
                                 className="hover:text-hover"
-                                href={s.link}
-                                key={s.id}
+                                href={link}
+                                key={name}
                                 rel="noopener noreferrer"
                                 target="_blank">
-                                <ContentIcon
+                                <Icon
+                                    aria-hidden
                                     className="w-6 h-6 md:w-7 md:h-7 lg:w-8 lg:h-8"
-                                    name={s.icon}
                                 />
                             </Link>
                         ))}

@@ -2,8 +2,7 @@ import Image from 'next/image'
 import React from 'react'
 
 import AnimatedText from '@/app/_components/animated-text'
-import ContentIcon from '@/app/_components/content-icon'
-import { teachings } from '@/lib/content'
+import { teachings } from '@/lib/content/teachings'
 
 function Teachings() {
     return (
@@ -14,10 +13,10 @@ function Teachings() {
                 text="TEACHINGS"
             />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 container mx-auto gap-4 md:gap-6">
-                {teachings.map(teaching => (
+                {teachings.map(({ icon: Icon, level, name }) => (
                     <div
                         className="group flex flex-col gap-3 md:gap-4 items-start p-6 md:p-8 border border-transparent hover:border-primary relative overflow-hidden"
-                        key={teaching.id}>
+                        key={name}>
                         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out">
                             <Image
                                 alt="Background"
@@ -26,15 +25,15 @@ function Teachings() {
                                 src="/images/service-bg_1.jpg"
                             />
                         </div>
-                        <ContentIcon
+                        <Icon
+                            aria-hidden
                             className="w-10 h-10 md:w-12 md:h-12 relative"
-                            name={teaching.icon}
                         />
                         <h3 className="text-lg md:text-xl font-medium relative">
-                            {teaching.name}
+                            {name}
                         </h3>
                         <span className="text-secondary text-sm md:text-base relative">
-                            {teaching.level}
+                            {level}
                         </span>
                     </div>
                 ))}
