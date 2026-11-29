@@ -32,14 +32,8 @@ export const books: Book[] = [
     },
     {
         image: null,
-        link: 'https://researchportal.bath.ac.uk/en/publications/does-what-happen-at-work-stay-at-work-flexibility-i-deals-and-emp/',
-        name: 'Does What Happen at Work, Stay at Work? Flexibility I-Deals and Employee Lives Outside of the Workplace',
-        slug: 'flexibility-ideals',
-    },
-    {
-        image: null,
         link: 'https://researchportal.bath.ac.uk/en/publications/idiosyncratic-deals-and-individualization-of-human-resource-manag/',
-        name: 'Does What Happen at Work, Stay at Work? Flexibility I-Deals and Employee Lives Outside of the Workplace',
+        name: 'Idiosyncratic Deals and Individualization of Human Resource Management Practices: The Growth of HR Differentiation',
         slug: 'idiosyncratic-deals',
     },
 ]
