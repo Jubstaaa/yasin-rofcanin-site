@@ -7,6 +7,7 @@
         "url": "git+https://github.com/Jubstaaa/yasin-rofcanin-site.git"
     },
     "private": true,
+    "type": "module",
     "engines": {
         "node": ">=26"
     },
