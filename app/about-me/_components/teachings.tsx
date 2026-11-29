@@ -10,6 +10,7 @@ function Teachings() {
         <div className="flex flex-col gap-6 md:gap-8 lg:gap-10 items-center px-4">
             <AnimatedText
                 className="text-[80px] md:text-[120px] lg:text-[160px] xl:text-[200px] text-[#f1f1f1] font-extrabold text-center -mb-10 md:-mb-14 lg:-mb-20"
+                size="xl"
                 text="TEACHINGS"
             />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 container mx-auto gap-4 md:gap-6">

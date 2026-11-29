@@ -3,17 +3,19 @@ import type React from 'react'
 import type { Swiper as SwiperInstance } from 'swiper'
 
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useRef } from 'react'
-import { Autoplay, Pagination } from 'swiper/modules'
+import { useRef, useState } from 'react'
+import { Autoplay } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
+
+import { cn } from '@/lib/cn'
 import 'swiper/css'
-import 'swiper/css/pagination'
 
 function MediaSlider({ videos }: { videos: React.ReactNode[] }) {
     const swiperRef = useRef<null | SwiperInstance>(null)
+    const [activeIndex, setActiveIndex] = useState(0)
 
     const inlineArrowBtnClass =
-        'relative !static bg-primary rounded-full shadow p-1.5 hover:bg-hover transition-colors cursor-pointer flex items-center justify-center w-8 h-8 group'
+        'bg-primary rounded-full shadow p-1.5 hover:bg-hover transition-colors cursor-pointer flex items-center justify-center w-8 h-8 group'
     const inlineArrowIconClass = 'w-4 h-4 text-white group-hover:text-white'
 
     return (
@@ -36,14 +38,12 @@ function MediaSlider({ videos }: { videos: React.ReactNode[] }) {
                 }}
                 className="w-full"
                 loop={videos.length > 1}
-                modules={[Pagination, Autoplay]}
+                modules={[Autoplay]}
+                onSlideChange={swiper => {
+                    setActiveIndex(swiper.realIndex)
+                }}
                 onSwiper={swiper => {
                     swiperRef.current = swiper
-                }}
-                pagination={{
-                    clickable: true,
-                    el: '.media-slider-custom-pagination',
-                    type: 'bullets',
                 }}
                 slidesPerView={1}
                 spaceBetween={15}>
@@ -63,7 +63,28 @@ function MediaSlider({ videos }: { videos: React.ReactNode[] }) {
                     <ChevronLeft aria-hidden className={inlineArrowIconClass} />
                 </button>
 
-                <div className="media-slider-custom-pagination !w-auto flex justify-center items-center" />
+                <div className="flex justify-center items-center">
+                    {videos.map((_, index) => (
+                        <button
+                            aria-current={index === activeIndex}
+                            aria-label={`Go to slide ${index + 1}`}
+                            className="mx-1 p-1 cursor-pointer"
+                            key={index}
+                            onClick={() =>
+                                swiperRef.current?.slideToLoop(index)
+                            }
+                            type="button">
+                            <span
+                                className={cn(
+                                    'block w-2 h-2 rounded-full',
+                                    index === activeIndex
+                                        ? 'bg-accent'
+                                        : 'bg-black opacity-40'
+                                )}
+                            />
+                        </button>
+                    ))}
+                </div>
 
                 <button
                     aria-label="Next Slide"

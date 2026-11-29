@@ -49,6 +49,7 @@ function page() {
 
             <AnimatedText
                 className="text-[80px] md:text-[120px] lg:text-[160px] xl:text-[200px] text-[#f1f1f1] font-extrabold text-center -mb-20 md:-mb-28 lg:-mb-40"
+                size="xl"
                 text="TOUCH"
             />
             <div className="container mx-auto py-8 md:py-12 lg:py-16 px-4 flex flex-col lg:flex-row gap-8 md:gap-10 lg:gap-12 items-start">

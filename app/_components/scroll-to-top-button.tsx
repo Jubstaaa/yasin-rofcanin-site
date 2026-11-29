@@ -1,21 +1,21 @@
 'use client'
-import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUp } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import {
+    AnimatePresence,
+    motion,
+    useMotionValueEvent,
+    useScroll,
+} from 'motion/react'
+import { useState } from 'react'
 
 export default function ScrollToTopButton() {
     const [isVisible, setIsVisible] = useState(false)
 
-    useEffect(() => {
-        const toggleVisibility = () => {
-            setIsVisible(window.scrollY > 300)
-        }
+    const { scrollY } = useScroll()
 
-        window.addEventListener('scroll', toggleVisibility)
-        return () => {
-            window.removeEventListener('scroll', toggleVisibility)
-        }
-    }, [])
+    useMotionValueEvent(scrollY, 'change', latest => {
+        setIsVisible(latest > 300)
+    })
 
     const scrollToTop = () => {
         window.scrollTo({ behavior: 'smooth', top: 0 })

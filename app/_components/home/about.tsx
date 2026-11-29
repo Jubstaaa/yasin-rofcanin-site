@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import Image from 'next/image'
 import React from 'react'
 
@@ -18,6 +18,7 @@ function About({
         <div className="flex flex-col gap-6 md:gap-8 lg:gap-10 items-center pt-10 md:pt-16 lg:pt-20 px-4">
             <AnimatedText
                 className="text-[60px] md:text-[100px] lg:text-[130px] xl:text-[150px] text-[#f1f1f1] font-extrabold text-center -mb-6 md:-mb-8 lg:-mb-10"
+                size="lg"
                 text="Academic Profile"
             />
 
