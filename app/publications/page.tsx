@@ -1,5 +1,3 @@
-import type { Metadata } from 'next'
-
 import { ArrowRight, BookOpen, ExternalLink } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -7,34 +5,19 @@ import React from 'react'
 
 import Button from '@/app/_components/button'
 import PageHero from '@/app/_components/page-hero'
-import { books, publicationCategories, socials } from '@/lib/content'
-import { OG_IMAGE } from '@/lib/og-image'
+import { books } from '@/lib/content/books'
+import { publicationCategories } from '@/lib/content/publications'
+import { socials } from '@/lib/content/socials'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
-    alternates: {
-        canonical: '/publications',
-    },
+export const metadata = pageMetadata({
     description:
         "Explore Yasin Rofcanin's academic publications and research papers in organisational behaviour, flexible work practices, and employee well-being.",
-    keywords: [
-        'Yasin Rofcanin Publications',
-        'Academic Papers',
-        'Research Publications',
-        'Organisational Behaviour Research',
-        'Flexible Work Practices',
-        'Employee Well-being',
-        'University of Bath Publications',
-        'Academic Journals',
-    ],
-    openGraph: {
-        description:
-            "Explore Yasin Rofcanin's academic publications and research papers in organisational behaviour.",
-        images: [OG_IMAGE],
-        title: 'Publications - Yasin Rofcanin',
-        url: '/publications',
-    },
+    openGraphDescription:
+        "Explore Yasin Rofcanin's academic publications and research papers in organisational behaviour.",
+    path: '/publications',
     title: 'Publications',
-}
+})
 
 function PublicationsPage() {
     const categories = publicationCategories
@@ -95,7 +78,7 @@ function PublicationsPage() {
 
                     <div className="flex flex-col gap-8 md:gap-10 lg:gap-12 mt-8 md:mt-10 lg:mt-12">
                         {categories.map(category => (
-                            <div key={category.id}>
+                            <div key={category.name}>
                                 <h3 className="text-lg md:text-xl lg:text-2xl font-bold mb-4 md:mb-6 pl-2 border-l-4 border-hover bg-green-50/40 py-2">
                                     {category.name}
                                 </h3>
@@ -108,7 +91,7 @@ function PublicationsPage() {
                                         category.publications.map(pub => (
                                             <div
                                                 className="bg-white border border-gray-100 rounded-xl p-4 md:p-5 lg:p-6 hover:shadow-lg transition-all duration-300"
-                                                key={pub.id}>
+                                                key={pub.link}>
                                                 <span className="text-xs font-semibold text-zinc-600 uppercase tracking-wider mb-2 block">
                                                     {new Date(
                                                         pub.date
@@ -128,11 +111,8 @@ function PublicationsPage() {
                                                         {pub.name}
                                                     </h4>
                                                 </Link>
-                                                <p className="text-xs md:text-sm text-gray-500 mb-3 md:mb-4 line-clamp-2">
-                                                    {pub.description}
-                                                </p>
                                                 <Link
-                                                    className="text-hover text-xs font-bold flex items-center gap-2 hover:text-black w-fit transition-all duration-300"
+                                                    className="mt-3 md:mt-4 text-hover text-xs font-bold flex items-center gap-2 hover:text-black w-fit transition-all duration-300"
                                                     href={pub.link}
                                                     target="_blank">
                                                     READ MORE
@@ -172,20 +152,20 @@ function PublicationsPage() {
                             books.map(book => (
                                 <div
                                     className="flex gap-3 md:gap-4 items-start group"
-                                    key={book.id}>
+                                    key={book.slug}>
                                     <Link
                                         aria-label={book.name}
                                         className="flex-shrink-0 w-28 md:w-36 lg:w-40 xl:w-48 h-auto bg-gray-100 rounded-lg overflow-hidden border border-gray-200 relative shadow-sm group-hover:shadow-md transition-all duration-300 aspect-[3/4]"
                                         href={book.link}
                                         target="_blank">
-                                        {book.media ? (
+                                        {book.image ? (
                                             <Image
                                                 alt={
-                                                    book.media.alt || book.name
+                                                    book.image.alt || book.name
                                                 }
                                                 className="object-cover transition-transform duration-500 group-hover:scale-105"
                                                 fill
-                                                src={book.media.url}
+                                                src={book.image.src}
                                             />
                                         ) : (
                                             <div className="w-full h-full flex items-center justify-center bg-gray-50 text-gray-300">

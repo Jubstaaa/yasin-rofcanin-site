@@ -2,8 +2,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
 
-import ContentIcon from '@/app/_components/content-icon'
-import { futureOfWorkImages, profile, socials } from '@/lib/content'
+import { futureOfWorkImages } from '@/lib/content/images'
+import { profile } from '@/lib/content/profile'
+import { socials } from '@/lib/content/socials'
 
 function Hero() {
     const user = profile
@@ -16,18 +17,18 @@ function Hero() {
                     <>
                         <div className="absolute top-0 left-0 w-full md:w-[85%] lg:w-[80%] h-[200px] md:h-[300px] lg:h-[400px]">
                             <Image
-                                alt={first.media.alt}
+                                alt={first.alt}
                                 className="object-cover rounded-lg"
                                 fill
-                                src={first.media.url}
+                                src={first.src}
                             />
                         </div>
                         <div className="absolute bottom-0 right-0 w-full md:w-[85%] lg:w-[80%] h-[200px] md:h-[300px] lg:h-[400px]">
                             <Image
-                                alt={second.media.alt}
+                                alt={second.alt}
                                 className="object-cover rounded-lg"
                                 fill
-                                src={second.media.url}
+                                src={second.src}
                             />
                         </div>
                     </>
@@ -65,15 +66,16 @@ function Hero() {
                     <Link href={`mailto:${user.email}`}>{user.email}</Link>
                 </p>
                 <div className="flex gap-2 md:gap-3">
-                    {socials.map(social => (
+                    {socials.map(({ icon: Icon, link, name }) => (
                         <Link
+                            aria-label={name}
                             className="!text-primary hover:!text-hover"
-                            href={social.link}
-                            key={social.id}
+                            href={link}
+                            key={name}
                             target="_blank">
-                            <ContentIcon
+                            <Icon
+                                aria-hidden
                                 className="w-6 h-6 md:w-7 md:h-7"
-                                name={social.icon}
                             />
                         </Link>
                     ))}

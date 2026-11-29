@@ -2,7 +2,7 @@ import Link from 'next/link'
 import React from 'react'
 
 import AnimatedText from '@/app/_components/animated-text'
-import { visitings } from '@/lib/content'
+import { visitings } from '@/lib/content/visitings'
 
 import { Accordion, AccordionItem } from './accordion'
 
@@ -18,7 +18,7 @@ function Visiting() {
             <Accordion>
                 {visitingPositions.map(visiting => (
                     <AccordionItem
-                        key={visiting.id}
+                        key={visiting.name}
                         title={
                             <p className="text-sm md:text-base">
                                 <Link
