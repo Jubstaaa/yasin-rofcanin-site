@@ -1,26 +1,32 @@
+import type { StaticImageData } from 'next/image'
 import type React from 'react'
+
+import Image from 'next/image'
+
+import pageHero from '@/lib/content/assets/page-hero.webp'
 
 interface PageHeroProps {
     children?: React.ReactNode
     description?: string
-    imageUrl?: string
+    image?: StaticImageData
     title: string
 }
 
 const PageHero: React.FC<PageHeroProps> = ({
     children,
     description,
-    imageUrl = '/images/single_page_title.jpg',
+    image = pageHero,
     title,
 }) => (
     <div className="w-full min-h-[350px] md:min-h-[400px] relative flex items-center justify-center overflow-hidden">
-        <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-                backgroundImage: `url('${imageUrl}')`,
-                zIndex: 0,
-            }}
+        <Image
+            alt=""
+            className="object-cover object-center"
+            fetchPriority="high"
+            fill
+            preload
+            sizes="100vw"
+            src={image}
         />
         <div aria-hidden="true" className="absolute inset-0 bg-black/40" />
         <div className="relative z-10 max-w-3xl mx-auto px-4 text-center">
