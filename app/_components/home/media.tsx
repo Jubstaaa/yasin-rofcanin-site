@@ -10,7 +10,7 @@ import YouTubeFacade from './youtube-facade'
 
 function Media() {
     return (
-        <div className="bg-[url('/images/bg-media.jpg')] bg-fixed bg-center pt-12 md:pt-16 lg:pt-24 pb-8 md:pb-10 lg:pb-12 -mb-8 md:-mb-10 lg:-mb-12">
+        <div className="bg-[url('/images/bg-media.webp')] bg-fixed bg-center pt-12 md:pt-16 lg:pt-24 pb-8 md:pb-10 lg:pb-12 -mb-8 md:-mb-10 lg:-mb-12">
             <div className="container mx-auto flex flex-col gap-6 md:gap-8 lg:gap-10 px-4">
                 <h2 className="text-3xl md:text-4xl text-white text-center font-medium">
                     Media

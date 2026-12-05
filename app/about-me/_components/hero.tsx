@@ -85,7 +85,7 @@ function Hero() {
                 alt="bg-media"
                 className="hidden lg:block absolute top-0 left-0 w-1/6 h-full object-cover -z-1"
                 height={1000}
-                src="/images/bg-media.jpg"
+                src="/images/bg-media.webp"
                 width={1000}
             />
         </div>

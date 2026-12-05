@@ -5,6 +5,7 @@ import React from 'react'
 
 import AnimatedText from '@/app/_components/animated-text'
 import PageHero from '@/app/_components/page-hero'
+import contactHero from '@/lib/content/assets/contact-hero.webp'
 import { profile } from '@/lib/content/profile'
 import { socials } from '@/lib/content/socials'
 import { pageMetadata } from '@/lib/metadata'
@@ -25,7 +26,7 @@ function page() {
         <>
             <PageHero
                 description="Get in touch"
-                imageUrl="/images/contact_page_title.jpg"
+                image={contactHero}
                 title="Contact"
             />
 
@@ -41,7 +42,7 @@ function page() {
                             alt="Contact Visual"
                             className="rounded-lg object-cover w-full h-auto"
                             height={350}
-                            src="/images/contact-books.jpg"
+                            src="/images/contact-books.webp"
                             width={350}
                         />
 
@@ -51,7 +52,7 @@ function page() {
                                     alt="Media Background"
                                     className="object-cover"
                                     fill
-                                    src="/images/bg-media.jpg"
+                                    src="/images/bg-media.webp"
                                 />
                             </div>
                             <div className="relative z-10 text-white p-6 md:p-8 lg:p-10 flex flex-col gap-4 md:gap-5 lg:gap-6">

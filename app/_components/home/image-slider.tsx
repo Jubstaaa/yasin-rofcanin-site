@@ -1,5 +1,8 @@
 'use client'
 import { motion, stagger, useReducedMotion } from 'motion/react'
+import { preload } from 'react-dom'
+
+import poster from '@/lib/content/assets/home-video-poster.webp'
 
 interface ImageSliderProps {
     user?: {
@@ -11,6 +14,7 @@ interface ImageSliderProps {
 
 export default function ImageSlider({ user }: ImageSliderProps) {
     const reducedMotion = useReducedMotion()
+    preload(poster.src, { as: 'image', fetchPriority: 'high' })
 
     return (
         <div className="w-full h-auto aspect-video relative">
@@ -20,6 +24,7 @@ export default function ImageSlider({ user }: ImageSliderProps) {
                 loop={!reducedMotion}
                 muted
                 playsInline
+                poster={poster.src}
                 src="/videos/9a4cea9e-aa18-477b-b2a4-0200e7f6ea00.mp4"
             />
             {user && (

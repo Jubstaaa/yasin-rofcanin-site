@@ -91,6 +91,7 @@ function BlogCard({ blog }: { blog: BlogEntry }) {
                     href={blog.link}
                     target="_blank">
                     READ MORE
+                    <span className="sr-only">: {blog.name}</span>
                     <ArrowRight
                         aria-hidden
                         className="w-4 h-4 group-hover/link:translate-x-1 transition-transform"
