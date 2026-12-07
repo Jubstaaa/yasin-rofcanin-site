@@ -1,3 +1,4 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import Link from 'next/link'
 import React from 'react'
 
@@ -35,7 +36,7 @@ function Footer() {
                         ))}
                     </nav>
                     <div className="flex flex-row flex-wrap items-center justify-center gap-4 md:gap-5 lg:gap-6 mt-2 md:mt-3 lg:mt-4">
-                        {socials.map(({ icon: Icon, link, name }) => (
+                        {socials.map(({ icon, link, name }) => (
                             <Link
                                 aria-label={name}
                                 className="hover:text-hover"
@@ -43,9 +44,9 @@ function Footer() {
                                 key={name}
                                 rel="noopener noreferrer"
                                 target="_blank">
-                                <Icon
-                                    aria-hidden
-                                    className="w-6 h-6 md:w-7 md:h-7 lg:w-8 lg:h-8"
+                                <FontAwesomeIcon
+                                    className="block w-6 h-6 md:w-7 md:h-7 lg:w-8 lg:h-8"
+                                    icon={icon}
                                 />
                             </Link>
                         ))}

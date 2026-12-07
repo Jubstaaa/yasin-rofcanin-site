@@ -3,8 +3,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
 
-import Button from '@/app/_components/button'
 import PageHero from '@/app/_components/page-hero'
+import { Button } from '@/components/ui/button'
 import { books } from '@/lib/content/books'
 import { publicationCategories } from '@/lib/content/publications'
 import { socials } from '@/lib/content/socials'
@@ -156,25 +156,27 @@ function ProfileIntro({ scholarLink }: { scholarLink: string | undefined }) {
 
             <div className="flex flex-col md:flex-row gap-3 md:gap-4">
                 {scholarLink && (
-                    <Button
-                        href={scholarLink}
-                        icon={
+                    <Button asChild size="sm">
+                        <Link
+                            href={scholarLink}
+                            rel="noopener noreferrer"
+                            target="_blank">
+                            Google Scholar citations
                             <ArrowRight
                                 aria-hidden
                                 className="w-3.5 lg:w-5 h-3.5 lg:h-5"
                             />
-                        }
-                        size="sm"
-                        target="_blank">
-                        Google Scholar citations
+                        </Link>
                     </Button>
                 )}
-                <Button
-                    href="https://researchportal.bath.ac.uk/en/persons/yasin-rofcanin"
-                    size="sm"
-                    target="_blank">
-                    All Publications on Bath Portal
-                    <ExternalLink aria-hidden className="w-5 h-5 ml-2" />
+                <Button asChild size="sm">
+                    <Link
+                        href="https://researchportal.bath.ac.uk/en/persons/yasin-rofcanin"
+                        rel="noopener noreferrer"
+                        target="_blank">
+                        All Publications on Bath Portal
+                        <ExternalLink aria-hidden className="w-5 h-5 ml-2" />
+                    </Link>
                 </Button>
             </div>
         </div>

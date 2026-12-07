@@ -1,67 +1,56 @@
 'use client'
 import type React from 'react'
-import type { Swiper as SwiperInstance } from 'swiper'
 
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useRef, useState } from 'react'
-import { Autoplay } from 'swiper/modules'
-import { Swiper, SwiperSlide } from 'swiper/react'
+import { cn } from 'cn'
+import Autoplay from 'embla-carousel-autoplay'
+import { useEffect, useState } from 'react'
 
-import { cn } from '@/lib/cn'
-import 'swiper/css'
+import {
+    Carousel,
+    type CarouselApi,
+    CarouselContent,
+    CarouselItem,
+    CarouselNext,
+    CarouselPrevious,
+} from '@/components/ui/carousel'
 
 function MediaSlider({ videos }: { videos: React.ReactNode[] }) {
-    const swiperRef = useRef<null | SwiperInstance>(null)
+    const [autoplay] = useState(() =>
+        Autoplay({ delay: 5000, stopOnInteraction: false })
+    )
+    const [api, setApi] = useState<CarouselApi>()
     const [activeIndex, setActiveIndex] = useState(0)
 
-    const inlineArrowBtnClass =
-        'bg-primary rounded-full shadow p-1.5 hover:bg-hover transition-colors cursor-pointer flex items-center justify-center w-8 h-8 group'
-    const inlineArrowIconClass = 'w-4 h-4 text-white group-hover:text-white'
+    useEffect(() => {
+        if (!api) return
+        const onSelect = () => {
+            setActiveIndex(api.selectedScrollSnap())
+        }
+        api.on('select', onSelect)
+
+        return () => {
+            api.off('select', onSelect)
+        }
+    }, [api])
 
     return (
-        <div className="relative w-full">
-            <Swiper
-                autoplay={{ delay: 5000, disableOnInteraction: false }}
-                breakpoints={{
-                    640: {
-                        slidesPerView: 1,
-                        spaceBetween: 20,
-                    },
-                    768: {
-                        slidesPerView: 2,
-                        spaceBetween: 25,
-                    },
-                    1024: {
-                        slidesPerView: 2,
-                        spaceBetween: 30,
-                    },
-                }}
-                className="w-full"
-                loop={videos.length > 1}
-                modules={[Autoplay]}
-                onSlideChange={swiper => {
-                    setActiveIndex(swiper.realIndex)
-                }}
-                onSwiper={swiper => {
-                    swiperRef.current = swiper
-                }}
-                slidesPerView={1}
-                spaceBetween={15}>
+        <Carousel
+            className="w-full"
+            opts={{ loop: videos.length > 1 }}
+            plugins={[autoplay]}
+            setApi={setApi}>
+            <CarouselContent className="-ml-[15px] sm:-ml-5 md:-ml-[25px] lg:-ml-[30px]">
                 {videos.map((item, index) => (
-                    <SwiperSlide key={index}>{item}</SwiperSlide>
+                    <CarouselItem
+                        className="pl-[15px] sm:pl-5 md:basis-1/2 md:pl-[25px] lg:pl-[30px]"
+                        key={index}>
+                        {item}
+                    </CarouselItem>
                 ))}
-            </Swiper>
+            </CarouselContent>
 
             <div className="flex justify-center items-center gap-2 md:gap-3 pt-4 md:pt-5">
-                <button
-                    aria-label="Previous Slide"
-                    className={inlineArrowBtnClass}
-                    onClick={() => swiperRef.current?.slidePrev()}
-                    style={{ boxShadow: '0 2px 8px rgba(34, 81, 144, 0.13)' }}
-                    tabIndex={0}
-                    type="button">
-                    <ChevronLeft aria-hidden className={inlineArrowIconClass} />
-                </button>
+                <CarouselPrevious className="static" />
 
                 <div className="flex justify-center items-center">
                     {videos.map((_, index) => (
@@ -70,9 +59,7 @@ function MediaSlider({ videos }: { videos: React.ReactNode[] }) {
                             aria-label={`Go to slide ${index + 1}`}
                             className="mx-1 p-1 cursor-pointer"
                             key={index}
-                            onClick={() =>
-                                swiperRef.current?.slideToLoop(index)
-                            }
+                            onClick={() => api?.scrollTo(index)}
                             type="button">
                             <span
                                 className={cn(
@@ -86,20 +73,9 @@ function MediaSlider({ videos }: { videos: React.ReactNode[] }) {
                     ))}
                 </div>
 
-                <button
-                    aria-label="Next Slide"
-                    className={inlineArrowBtnClass}
-                    onClick={() => swiperRef.current?.slideNext()}
-                    style={{ boxShadow: '0 2px 8px rgba(34, 81, 144, 0.13)' }}
-                    tabIndex={0}
-                    type="button">
-                    <ChevronRight
-                        aria-hidden
-                        className={inlineArrowIconClass}
-                    />
-                </button>
+                <CarouselNext className="static" />
             </div>
-        </div>
+        </Carousel>
     )
 }
 

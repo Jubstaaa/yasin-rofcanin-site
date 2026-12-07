@@ -1,9 +1,10 @@
+import Link from 'next/link'
 import React from 'react'
 
 import type { Image } from '@/lib/content/image'
 
-import Button from '@/app/_components/button'
 import ImagePair from '@/app/_components/image-pair'
+import { Button } from '@/components/ui/button'
 
 interface FutureOfWorkProps {
     images: Image[]
@@ -48,10 +49,13 @@ function FutureOfWork({ images }: FutureOfWorkProps) {
                         Researcher.
                     </li>
                 </ul>
-                <Button
-                    href="https://www.bath.ac.uk/research-centres/future-of-work-fow-research-centre/"
-                    target="_blank">
-                    CLICK THE SEE OUR WEBSITE
+                <Button asChild>
+                    <Link
+                        href="https://www.bath.ac.uk/research-centres/future-of-work-fow-research-centre/"
+                        rel="noopener noreferrer"
+                        target="_blank">
+                        CLICK THE SEE OUR WEBSITE
+                    </Link>
                 </Button>
             </div>
 

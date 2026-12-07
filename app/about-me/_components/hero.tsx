@@ -1,3 +1,4 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
@@ -66,16 +67,16 @@ function Hero() {
                     <Link href={`mailto:${user.email}`}>{user.email}</Link>
                 </p>
                 <div className="flex gap-2 md:gap-3">
-                    {socials.map(({ icon: Icon, link, name }) => (
+                    {socials.map(({ icon, link, name }) => (
                         <Link
                             aria-label={name}
                             className="!text-primary hover:!text-hover"
                             href={link}
                             key={name}
                             target="_blank">
-                            <Icon
-                                aria-hidden
-                                className="w-6 h-6 md:w-7 md:h-7"
+                            <FontAwesomeIcon
+                                className="block w-6 h-6 md:w-7 md:h-7"
+                                icon={icon}
                             />
                         </Link>
                     ))}

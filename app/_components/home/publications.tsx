@@ -3,7 +3,7 @@ import Link from 'next/link'
 import React from 'react'
 
 import AnimatedText from '@/app/_components/animated-text'
-import Button from '@/app/_components/button'
+import { Button } from '@/components/ui/button'
 import { publications } from '@/lib/content/publications'
 
 function Publications() {
@@ -37,7 +37,9 @@ function Publications() {
                     </Link>
                 ))}
             </div>
-            <Button href="/publications">SEE ALL</Button>
+            <Button asChild>
+                <Link href="/publications">SEE ALL</Link>
+            </Button>
         </div>
     )
 }
