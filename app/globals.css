@@ -1,6 +1,11 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fortawesome/fontawesome-svg-core/styles.css' layer(base);
 
 @plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
 
 @theme {
     --color-accent: #1c8c52;
@@ -10,6 +15,14 @@
     /* #1c8c52 measured 4.26:1 on white; this clears 4.5:1 for small text. */
     --color-hover: #167a46;
     --font-primary: var(--font-raleway);
+}
+
+@theme inline {
+    --color-background: var(--color-white);
+    --color-foreground: var(--color-primary);
+    --color-border: var(--color-divider);
+    --color-ring: var(--color-hover);
+    --font-heading: var(--font-primary);
 }
 
 /* Centred, full width below 1200px, capped at 1200px above it. */

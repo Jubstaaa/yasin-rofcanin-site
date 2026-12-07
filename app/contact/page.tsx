@@ -1,3 +1,4 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { Mail } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -73,20 +74,18 @@ function page() {
                                     </Link>
                                 </div>
                                 <div className="flex gap-3 md:gap-4 mt-2 md:mt-3">
-                                    {socials.map(
-                                        ({ icon: Icon, link, name }) => (
-                                            <Link
-                                                aria-label={name}
-                                                href={link}
-                                                key={name}
-                                                target="_blank">
-                                                <Icon
-                                                    aria-hidden
-                                                    className="w-6 h-6 md:w-7 md:h-7 lg:w-8 lg:h-8"
-                                                />
-                                            </Link>
-                                        )
-                                    )}
+                                    {socials.map(({ icon, link, name }) => (
+                                        <Link
+                                            aria-label={name}
+                                            href={link}
+                                            key={name}
+                                            target="_blank">
+                                            <FontAwesomeIcon
+                                                className="block w-6 h-6 md:w-7 md:h-7 lg:w-8 lg:h-8"
+                                                icon={icon}
+                                            />
+                                        </Link>
+                                    ))}
                                 </div>
                             </div>
                         </div>

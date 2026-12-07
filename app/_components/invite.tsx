@@ -1,8 +1,10 @@
+import Link from 'next/link'
 import React from 'react'
 
 import type { Image } from '@/lib/content/image'
 
-import Button from './button'
+import { Button } from '@/components/ui/button'
+
 import ImagePair from './image-pair'
 
 interface InviteProps {
@@ -25,7 +27,9 @@ function Invite({ href, images }: InviteProps) {
                         articles and more than 30 books.
                     </p>
 
-                    <Button href={href}>FIND OUT MORE</Button>
+                    <Button asChild>
+                        <Link href={href}>FIND OUT MORE</Link>
+                    </Button>
                 </div>
 
                 <ImagePair images={images} />
