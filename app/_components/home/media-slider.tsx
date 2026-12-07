@@ -36,7 +36,7 @@ function MediaSlider({ videos }: { videos: React.ReactNode[] }) {
     return (
         <Carousel
             className="w-full"
-            opts={{ loop: videos.length > 1 }}
+            opts={{ align: 'start', loop: videos.length > 1 }}
             plugins={[autoplay]}
             setApi={setApi}>
             <CarouselContent className="-ml-[15px] sm:-ml-5 md:-ml-[25px] lg:-ml-[30px]">
